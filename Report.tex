@@ -1,0 +1,59 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+
+\title{Simulating and Evaluating Rate-Harmonized Scheduling (RHS) in Real-Time Embedded Systems}
+\author{
+    Tri Lam \\
+    PSID: 1916079 \\
+    University of Houston
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper presents a simulation-based comparison of three real-time scheduling algorithms: Rate Monotonic (RM), Earliest Deadline First (EDF), and Rate-Harmonized Scheduling (RHS). Two task sets are evaluated: one randomly generated, and one taken from the original RHS research paper. Results are compared based on CPU utilization, missed deadlines, and context switches. RHS is of particular interest due to its energy-aware alignment properties. The results show that while RHS may reduce context switches, it can miss more deadlines under overload conditions.
+\end{abstract}
+
+\section{Introduction}
+Real-time embedded systems require deterministic and efficient task scheduling to meet deadlines. Traditional algorithms such as RM and EDF have predictable performance. Rate-Harmonized Scheduling (RHS), introduced by Rowe et al.~\cite{rhs}, offers improved energy savings by aligning task releases to harmonized intervals. This allows the processor to enter deeper low-power states between task activations.
+
+\section{Methodology}
+The simulator models 3 periodic tasks with defined execution times and periods. It tracks missed deadlines and context switches over a 50ms simulation window. The schedulers implemented are RM, EDF, and RHS. A harmonization base rate of 5ms was used for RHS.
+
+Two task sets were tested:
+\begin{itemize}
+    \item \textbf{Random Task Set:} Generated at runtime using random periods and execution times. Utilization is computed on generation.
+    \item \textbf{RTSS 2008 Reference Task Set:} Taken directly from~\cite{rhs}, with three tasks: $(1,10)$, $(1,15)$, and $(2,26)$.
+\end{itemize}
+
+The tables below show both task sets used for simulation:
+
+\input{task_input_table.tex}
+
+\section{Results}
+Table~\ref{tab:results} summarizes the results for all schedulers and both task sets. Metrics include the number of missed deadlines and context switches.
+
+\input{summary_table.tex}
+
+\vspace{1em}
+The following figures show Gantt charts for each scheduler and each task set.
+
+\input{gantt_figures.tex}
+
+\section{Conclusion}
+RHS offers unique timing benefits and lower context switching under lighter loads. However, its harmonized release alignment can hurt deadline performance during overload. In both task sets, RHS reduced context switches compared to RM, but occasionally missed more deadlines depending on the scenario.
+
+The original RHS algorithm was motivated by power-aware scheduling for systems that can enter sleep states~\cite{rhs}. Although this simulation does not model energy states directly, the clustering of execution shown in the RHS Gantt charts supports the idea of burst-execution followed by idle time.
+
+Future work could involve evaluating jitter, sporadic task support, and energy-aware simulation on embedded platforms or real-time operating systems like FreeRTOS.
+
+\begin{thebibliography}{1}
+\bibitem{rhs}
+A. Rowe, K. Lakshmanan, H. Zhu, and R. Rajkumar, ``Rate-Harmonized Scheduling for Saving Energy,'' in \textit{Proc. of the 29th IEEE Real-Time Systems Symposium (RTSS)}, 2008.
+\end{thebibliography}
+
+\end{document}
